@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sales Advocacia • Consulta Processual Interna</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="aurora aurora-left"></div>
+      <div class="aurora aurora-right"></div>
+
+      <header class="topbar fade-up">
+        <div class="brand-block">
+          <div class="brand-badge">SA</div>
+          <div>
+            <p class="eyebrow">Sales Advocacia</p>
+            <h1>Consulta Processual Interna</h1>
+            <p class="subheadline">Painel interno para localizar processos por CPF com retorno rápido de fase, etapa e situação.</p>
+          </div>
+        </div>
+        <div class="status-chip status-ready" id="statusChip">Integração pronta</div>
+      </header>
+
+      <main class="dashboard-grid">
+        <section class="search-panel glass fade-up delay-1">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Consulta</p>
+              <h2>Buscar cliente</h2>
+            </div>
+            <span class="panel-pill">ADVBOX</span>
+          </div>
+
+          <form id="searchForm" class="search-form" autocomplete="off">
+            <label for="cpfInput">CPF do cliente</label>
+            <div class="search-row">
+              <input id="cpfInput" name="cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" />
+              <button type="submit" id="submitButton">Consultar</button>
+            </div>
+            <p class="helper-text">Digite apenas o CPF. O sistema limpa a máscara automaticamente antes da consulta.</p>
+          </form>
+
+          <div class="quick-actions">
+            <button class="ghost-button" id="clearButton" type="button">Limpar busca</button>
+          </div>
+
+          <div class="summary-cards" id="summaryCards">
+            <article class="summary-card">
+              <span>Total de processos</span>
+              <strong id="summaryTotal">—</strong>
+            </article>
+            <article class="summary-card">
+              <span>Último CPF consultado</span>
+              <strong id="summaryCpf">—</strong>
+            </article>
+          </div>
+        </section>
+
+        <aside class="side-panel glass fade-up delay-2">
+          <div class="panel-header compact">
+            <div>
+              <p class="panel-kicker">Operação</p>
+              <h2>Últimas consultas</h2>
+            </div>
+          </div>
+          <div id="recentSearches" class="recent-searches empty-state small">
+            Nenhuma consulta registrada nesta máquina.
+          </div>
+        </aside>
+
+        <section class="results-panel glass fade-up delay-3">
+          <div class="panel-header compact">
+            <div>
+              <p class="panel-kicker">Resultado</p>
+              <h2>Processos encontrados</h2>
+            </div>
+          </div>
+
+          <div id="feedback" class="feedback hidden"></div>
+          <div id="results" class="results-list empty-state">
+            Faça uma consulta para visualizar os processos do cliente.
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="processCardTemplate">
+      <article class="process-card fade-scale">
+        <div class="process-topline">
+          <div>
+            <p class="label">Cliente</p>
+            <h3 data-field="cliente"></h3>
+          </div>
+          <span class="tag" data-field="situacao"></span>
+        </div>
+
+        <div class="process-grid">
+          <div>
+            <p class="label">Número do processo</p>
+            <strong data-field="numeroProcesso"></strong>
+          </div>
+          <div>
+            <p class="label">Fase</p>
+            <strong data-field="fase"></strong>
+          </div>
+          <div>
+            <p class="label">Etapa</p>
+            <strong data-field="etapa"></strong>
+          </div>
+          <div>
+            <p class="label">Responsável</p>
+            <strong data-field="responsavel"></strong>
+          </div>
+          <div>
+            <p class="label">Tipo</p>
+            <strong data-field="tipo"></strong>
+          </div>
+          <div>
+            <p class="label">Protocolo</p>
+            <strong data-field="protocolo"></strong>
+          </div>
+        </div>
+
+        <div class="process-actions">
+          <button type="button" class="copy-button" data-action="copy">Copiar resumo</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
